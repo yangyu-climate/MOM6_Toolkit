@@ -1,8 +1,8 @@
 {
   "soda_dir": "/user/yang.yu/Data/SODA/SODA3.15.2",
-  "ocn_dir": "/user/yang.yu/Clark/application/MOM6/crocodile2026/croc_input/tropaci/ocn",
+  "ocn_dir": "/user/yang.yu/Clark/application/MOM6/crocodile2026/croc_input/pan-arctic-ice/ocn",
   "output_dir": "MOM6_SODA",
-  "start": "1981-01-01",
-  "end": "2021-01-01",
+  "start": "2021-01-01",
+  "end": "2022-01-01",
   "pattern": "soda3.15.2_5dy_ocean_or_*.nc"
 }

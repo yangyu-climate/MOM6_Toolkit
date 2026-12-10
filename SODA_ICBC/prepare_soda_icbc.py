@@ -6,7 +6,7 @@ Give this script a directory containing the five MOM6-ready products:
 
   init_tracers_filled.nc, init_eta_filled.nc, init_vel_filled.nc
   forcing_obc_segment_001.nc, forcing_obc_segment_002.nc,
-  forcing_obc_segment_003.nc
+  forcing_obc_segment_003.nc, forcing_obc_segment_004.nc
 
 It validates the required variables and writes them into the case's ``ocn``
 input directory.  This prevents a partially generated case from being used.
@@ -29,6 +29,7 @@ REQUIRED = {
     "forcing_obc_segment_001.nc": ("u_segment_001", "v_segment_001", "eta_segment_001", "temp_segment_001", "salt_segment_001"),
     "forcing_obc_segment_002.nc": ("u_segment_002", "v_segment_002", "eta_segment_002", "temp_segment_002", "salt_segment_002"),
     "forcing_obc_segment_003.nc": ("u_segment_003", "v_segment_003", "eta_segment_003", "temp_segment_003", "salt_segment_003"),
+    "forcing_obc_segment_004.nc": ("u_segment_004", "v_segment_004", "eta_segment_004", "temp_segment_004", "salt_segment_004"),
 }
 
 
@@ -73,7 +74,7 @@ def main() -> None:
     print("  TEMP_SALT_Z_INIT_FILE = init_tracers_filled.nc")
     print("  SURFACE_HEIGHT_IC_FILE = init_eta_filled.nc")
     print("  VELOCITY_FILE = init_vel_filled.nc")
-    print("  forcing_obc_segment_001.nc ... forcing_obc_segment_003.nc")
+    print("  forcing_obc_segment_001.nc ... forcing_obc_segment_004.nc")
 
 
 if __name__ == "__main__":

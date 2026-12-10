@@ -14,6 +14,7 @@ The current case expects these MOM6 products in its `ocn` input directory:
 - `forcing_obc_segment_001.nc`
 - `forcing_obc_segment_002.nc`
 - `forcing_obc_segment_003.nc`
+- `forcing_obc_segment_004.nc`
 
 ## Generate from raw SODA
 
@@ -32,7 +33,7 @@ every SODA record between `start` and `end`; MOM6 performs time interpolation
 between those records.
 
 The generator writes `init_tracers_filled.nc`, `init_eta_filled.nc`,
-`init_vel_filled.nc`, and the three `forcing_obc_segment_*.nc` files.
+`init_vel_filled.nc`, and the four `forcing_obc_segment_*.nc` files.
 
 ## Stage already-generated products
 
@@ -47,4 +48,4 @@ python prepare_soda_icbc.py \
 
 Use `--force` only when intentionally replacing the current case input files.
 The existing `user_nl_mom` configuration already points to the expected names
-and uses three OBC segments: south (001), north (002), and west (003).
+and uses four OBC segments: south (001), north (002), west (003), and east (004).

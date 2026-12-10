@@ -372,6 +372,7 @@ def main() -> None:
         south_y, south_x = lat[0:1, :], lon[0:1, :]
         north_y, north_x = lat[-1:, :], lon[-1:, :]
         west_y, west_x = lat[:, 0:1], lon[:, 0:1]
+        east_y, east_x = lat[:, -1:], lon[:, -1:]
     log.info("Grid sizes: tracer=%s, u=%s, v=%s", center_x.shape, u_x.shape,
              v_x.shape)
     case_grid = load_case_grid(a, center_x, center_y)
@@ -381,7 +382,10 @@ def main() -> None:
     a.output_dir.mkdir(parents=True, exist_ok=True)
     log.info("Output directory: %s", a.output_dir)
     initial_fields = None
-    obc_coords = {1: (south_y, south_x), 2: (north_y, north_x), 3: (west_y, west_x)}
+    # Segment numbering must match OBC_SEGMENT_00N in user_nl_mom:
+    # 001 south (J=0), 002 north (J=N), 003 west (I=0), 004 east (I=N).
+    obc_coords = {1: (south_y, south_x), 2: (north_y, north_x),
+                  3: (west_y, west_x), 4: (east_y, east_x)}
     depth = None
     depth_edges = None
     writers = {}
@@ -446,7 +450,7 @@ def main() -> None:
                 log.info("Time-weighted initial condition at %s", initial)
             previous_center = (date, center_fields)
 
-            for seg, (yy, xx) in {1: (south_y, south_x), 2: (north_y, north_x), 3: (west_y, west_x)}.items():
+            for seg, (yy, xx) in obc_coords.items():
                 # For OBCs use the same SODA C-grid variables and retain the
                 # supergrid boundary lengths expected by MOM6.
                 ty = yy
@@ -527,7 +531,7 @@ def main() -> None:
               "ny": np.arange(u_y.shape[0]), "nxp": np.arange(u_x.shape[1]),
               "nyp": np.arange(v_y.shape[0]), "nx": np.arange(v_x.shape[1])}).to_netcdf(a.output_dir / "init_vel_filled.nc", encoding={"u": encoding["u"], "v": encoding["v"]})
 
-    log.info("Complete: IC and 3 OBC files generated")
+    log.info("Complete: IC and %d OBC files generated", len(obc_coords))
     log.info("Progress log: %s", log_path)
 
 
